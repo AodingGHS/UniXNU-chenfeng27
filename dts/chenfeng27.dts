@@ -18,8 +18,8 @@
     // allocation before shipping; do not treat the pre-menu snapshot as the loader's hand-off.
     memory@8c0000000 {
         device_type = "memory";
-        // 0x8c0000000 = 0x8 << 32 | 0xc0000000 (36-bit address must span two cells).
-        reg = <0x8 0xc0000000 0x0 0x20000000>;
+        // Address 0x8c0000000 = 0x8 << 32 | 0xc0000000; size 8 GiB = 0x200000000 = 0x2 << 32 | 0x0.
+        reg = <0x8 0xc0000000 0x2 0x0>;
     };
 };
 

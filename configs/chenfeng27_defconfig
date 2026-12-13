@@ -1,6 +1,10 @@
 # chenfeng (Xiaomi Civi 4 Pro, SM8635) on iOS 27.0.1 / arm64e.
 # CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build.
 CONFIG_XNU_BUILD_ARCHIVES=y
+# A fileset boot replaces com.apple.kernel inside a kernel collection: the native executable
+# must carry chained fixups and split-segment records, or prelink rejects it with
+# "Native image has no split-segment relocation information".
+CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y
 CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
 CONFIG_XNU_SOURCE_CORECRYPTO14=y
 CONFIG_XNU_SOURCE_PTHREAD=y

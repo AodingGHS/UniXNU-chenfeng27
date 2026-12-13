@@ -38,7 +38,7 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   "fileset-reference-logged.py --tree .",
 ]
 "config_fragments" = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ipados.config"]
-"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
 
 ["firmware"]
 # TODO: this board boots the existing Mu-chenfeng UEFI image; no DSC/fd is built for it yet.

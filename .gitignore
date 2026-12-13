@@ -1,3 +1,6 @@
 out/
 local.toml
 *.log
+
+__pycache__/
+*.pyc

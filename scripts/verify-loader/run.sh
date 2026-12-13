@@ -45,9 +45,13 @@ open(sys.argv[2], "w").write(code)
 PY
 
 # ---- 2) compile the harness with the Apple toolchain ----
-CXX="${CXX:-xcrun clang++}"
-log "compiling with: $CXX"
-"$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -I "$WORK" "$DIR/loader_header_host.cpp" -o "$WORK/read-header"
+if [ -n "${CXX:-}" ]; then
+  read -r -a CXX_ARGS <<< "$CXX"
+else
+  CXX_ARGS=(xcrun clang++)
+fi
+log "compiling with: ${CXX_ARGS[*]}"
+"${CXX_ARGS[@]}" -std=c++17 -O2 -Wall -Wextra -Werror -I "$WORK" "$DIR/loader_header_host.cpp" -o "$WORK/read-header"
 
 # ---- 3) run ParseKernel + PlaceImage against the real kernel (tree_size = 0 for kernel-only) ----
 log "running PlaceImage full-path check..."

@@ -7,4 +7,4 @@
 kind = "soc"
 name = "sm8635"
 git = "https://github.com/AodingGHS/UniXNU-sm8635-common.git"
-commit = "3242d244fa7947f60068a8c287f45c4a453e529c"
+commit = "e1bedbdcc8aad41e8e9674b2ead170bf068bdd24"

@@ -16,10 +16,10 @@ wsl.exe -e python3 -B ios27/test_memory.py -v
 wsl.exe -e python3 -B ios27/check_sm8635.py
 ```
 
-在 build-logs/sm8635/ 下，ios-27.0.1-24A446/report.json 对应 iPhone，memory.json 记录原厂 DTBO 与 Mu 静态内存表的比对结果，顶层 report.json 对应旧的 iPad 参考配置。hardware.dtb 只供离线核对。远程 feeds.toml 尚未固定 SM8635 源，CI 无法自动取得本机目录。上一次成功的 CI 使用 SM8550 替身。
+本机 build-logs/sm8635/ios-27.0.1-24A446/ 下的 report.json 对应 iPhone，memory.json 对比原厂 DTBO 与 Mu 静态内存表，ci-identity.json 记录 CI 身份检查。hardware.dtb 仅供离线核对。49105579917 使用 SM8550 替身，49113161355 使用 SM8635 硬件描述和 iPadOS 参考配置。
 
 ## 关于 OS profile 名称
 
 本仓库的 profiles/os/ios-27.0.1-24A446 是独立的 iPhone 离线配置。check_iphone.py 在临时 UniXNU 目录中挂载它，用完整名称选择配置并读取本仓库的 board.toml 和同级 SM8635 源。原版工具只从自身 profiles/os 查找配置，所以直接运行默认 defconfig 仍会加载 iPad 参考配置。
 
-XNU 12377.121.6 与 SDK 字段沿用参考工具链，尚待 ABI 验证。iPhone 配置只固定内核摘要，未提供预链接策略和根镜像。脚本只解析补丁计划。运行时内存、真实平台驱动、内核构建和真机启动均未验证。
+iPhone 配置沿用参考工具链的 XNU 12377.121.6、SDK、内核输出路径和六项源码依赖。原厂内核为 XNU 13432.2.10，ABI 待验证。板级预链接策略仍绑定 iPad 摘要。MR3 仅验证菜单前的内存窗口，iPhone 内核构建与真机启动尚未验证。

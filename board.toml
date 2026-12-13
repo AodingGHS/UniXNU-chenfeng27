@@ -6,7 +6,7 @@
 "description" = "Xiaomi Civi 4 Pro"
 "kit" = "chenfeng27"
 "soc_source" = "sm8635"
-"os_profile" = "ipados-27.0.1-24A446"
+"os_profile" = "ios-27.0.1-24A446"
 
 [device_tree]
 source = "device:dts/chenfeng27.dts"

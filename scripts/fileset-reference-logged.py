@@ -24,7 +24,7 @@ try:
 except SystemExit as exit_signal:
     code = exit_signal.code or 0
     if code:
-        root = Path('build/xnu/fileset-reference')
+        root = HERE.parent / 'build/xnu/fileset-reference'
         logs = sorted(root.glob('*/snapshot-build.log'), key=lambda p: p.stat().st_mtime)
         print(f'fileset reference failed with exit {code}; inner logs: {len(logs)}')
         for log in logs[-1:]:

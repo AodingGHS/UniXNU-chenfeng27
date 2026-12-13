@@ -29,7 +29,7 @@ if armcpu.is_file():
     subprocess.check_call(['xcrun', 'ar', 'rcs', str(armcpu), str(object_file)], timeout=120)
     print(f'appended the platform sleep stub to {armcpu}')
 else:
-    fallback = OUT / 'libPlatformSleepStub.a'
-    fallback.unlink(missing_ok=True)
-    subprocess.check_call(['xcrun', 'ar', 'rcs', str(fallback), str(object_file)], timeout=120)
-    print(f'ArmCpu archive missing; built {fallback} instead')
+    raise SystemExit(
+        f'{armcpu} is missing; the platform sleep stub has nowhere to be linked and the build '
+        f'would fail later at link time. Build the ArmCpu archive first, or supply a real '
+        f'SM8635 platform sleep glue instead of this diagnostic stand-in.')

@@ -4,11 +4,12 @@ schema_version = 2
 [board]
 name = "chenfeng27"
 soc = "SM8635"
-state = "not started"
+state = "config only"
+evidence = ["device-repos/UniXNU-sm8635-common", "ios27/check_sm8635.py", "build-logs/sm8635/report.json", "build-logs/sm8635/memory.json"]
 
 [kernel]
 state = "config only"
-evidence = ["device-repos/UniXNU-chenfeng27", "ios27/REPORT-20261213.md"]
+evidence = ["device-repos/UniXNU-chenfeng27", "ios27/REPORT-20261213.md", "ios27/check_iphone.py", "build-logs/sm8635/ios-27.0.1-24A446/report.json"]
 
 [storage]
 state = "not started"

@@ -8,6 +8,10 @@
 "soc_source" = "sm8635"
 "os_profile" = "ipados-27.0.1-24A446"
 
+[device_tree]
+source = "device:dts/chenfeng27.dts"
+include_dirs = ["soc:dts"]
+
 [components]
 # The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
 # from the assembled tree and the prelink step cannot run.
@@ -33,7 +37,7 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   # The prelink step reads a symbol-bearing RELEASE kernel.
   "fileset-reference-logged.py --tree .",
 ]
-"config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
+"config_fragments" = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ipados.config"]
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
 
 ["firmware"]
@@ -48,3 +52,7 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
 
 # ["payload"] is intentionally absent: this repository only builds a kernel (steps=kernel).
 # A payload needs root policies, a data seed and the platform seed secret.
+
+# Opt in with the full profile name in the isolated offline check.
+[os_overrides."ios-27.0.1-24A446".kernel]
+config_fragments = ["arch:configs/common.config", "soc:configs/sm8635.config", "os:configs/ios.config"]

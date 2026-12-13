@@ -2,3 +2,9 @@
 # [kernel]
 # kernel_sdk = "/path/to/iPhoneOS.sdk"
 # kernel_tools = "/path/to/TOOLCHAIN/bin"
+
+# Sibling checkout for offline platform development.
+[[source]]
+kind = "soc"
+name = "sm8635"
+local = "../UniXNU-sm8635-common"

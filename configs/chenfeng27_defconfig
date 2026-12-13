@@ -10,7 +10,7 @@ CONFIG_XNU_SOURCE_CORECRYPTO14=y
 CONFIG_XNU_SOURCE_PTHREAD=y
 CONFIG_XNU_ARM_DT_PLATFORM=y
 CONFIG_XNU_ARMCPU=y
-CONFIG_XNU_NATIVE_ARCH_TIMER=y
+# Native timer is selected by soc:configs/sm8635.config
 # No framebuffer, storage, GPU or network driver yet: the first goal is a kernel
 # that compiles and links for arm64e.
 # CONFIG_XNU_NATIVE_UFS is not set

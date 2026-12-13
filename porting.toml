@@ -45,15 +45,28 @@ on_screen_verified = false
 note = "Text/panic rendering capability is compiled in; on-screen output still needs a boot. No sheng/iPad address is used: 0xe3940000 is the chenfeng Mu Display_Reserved base."
 
 [firstboot]
-state = "packaging dry-run complete (no device operation)"
+state = "golden image packaged and read back (no device operation)"
+private_run_id = "49175241607"
+private_repo = "AodingGHS/UniXNU-private-build"
+private_commit = "9e4097e4e5b88fae1b818a27cfa5014da3ae4699"
+kernel_bytes = 93683712
+kernel_sha256 = "170b7605cc7b96889707363df0a7f98b1a9a781312a76ca6410d30596cccc8b5"
 adt_bytes = 10552
-kernel_bytes_placeholder = 93634560
-fat_payload_bytes = 94137344
-vendor_boot_content_end = 95101568
+trustcache_bytes = 91753
+trustcache_sha256 = "80b0364868ad73891fa1b1478617aed59d781425e8397c7dd969914afc0536e4"
+fat_payload_bytes = 94187008
+vendor_boot_image = "out/vendor_boot-chenfeng27-firstboot.img"
+vendor_boot_bytes = 100663296
+vendor_boot_sha256 = "bf819d6388e2cb1e386d5ef4fe8df2a3442737196d9288cceb3ccf16771f84ae"
+vendor_boot_content_end = 95150720
 vendor_boot_partition = 100663296
-capacity_margin = 5561728
+capacity_margin = 5512576
 stock_dtb_preserved = true
 avb_footer_preserved = true
+fat_files_verified = 4
 kernel_args = "-v debug=0x14e cpus=1"
 depends_on_ufs = false
 depends_on_userdata = false
+uefi_firmware_volume = "out/SILICIUM_UEFI.fd"
+uefi_firmware_sha256 = "80cd55461fb7a114730ca482f78444bfd41779d2e7d585ea3ece861de1b88c7c"
+uefi_components = ["UniXNURamDiskDxe", "UniXNU app", "UniXNUDxe", "DarwinBoot", "GraphicsOutput/GOP"]

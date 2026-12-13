@@ -9,7 +9,9 @@
 "os_profile" = "ipados-27.0.1-24A446"
 
 [components]
-include = ["ArmDTPlatform", "ArmCpu"]
+# The device include replaces the arch list: keep XnuPrelink, or kits/XnuPrelink is missing
+# from the assembled tree and the prelink step cannot run.
+include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
 
 ["userdata"]
 # TODO: real GPT geometry. Read-only on the device before any write, never a guess.

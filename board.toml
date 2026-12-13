@@ -39,12 +39,5 @@ include = ["ArmDTPlatform", "ArmCpu"]
 "patches" = []
 "packages" = ["{uefi}", "{uefi}/Common/Mu", "{uefi}/Silicon/Qualcomm", "{uefi}/Silicon/Silicium"]
 
-["payload"]
-# TODO: root policies, data seed and boot runtime are not wired for this board yet.
-"volume" = "CHENFENGESP"
-"size_mib" = 96
-"loader" = "firmware"
-"title" = "Boot"
-"dram_size" = "0x100000000"
-"panic_screen" = true
-"kernel_args" = ["-v", "serial=3", "debug=0x14e", "kt_fixed_zones=120", "cpus=1", "pmgr=2", "native-ufs-root=1"]
+# ["payload"] is intentionally absent: this repository only builds a kernel (steps=kernel).
+# A payload needs root policies, a data seed and the platform seed secret.

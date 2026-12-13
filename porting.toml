@@ -26,3 +26,20 @@ place_image = "PASS"
 [storage]
 state = "not started"
 note = "UFS bring-up of the 17.7.11 baseline never completed; see STATUS.md 142 and BOOT-ROADMAP."
+
+[display]
+state = "early GOP framebuffer described and validated"
+run_id = "49169521078"
+kernel_bytes = 93634560
+kernel_sha256 = "81e98ccef0ccc6d921635e6b867ae30b85d117bb4f30f5b94ab38b93170740ca"
+framebuffer_base = "0xe3940000"
+framebuffer_size = "0xcf7560"
+width = 1236
+height = 2750
+depth = 32
+stride = 4944
+gop_handoff = "boot_args.Video[6]"
+early_console = "osfmk/console/video_console.c + PE_create_console (already wired)"
+place_image = "PASS"
+on_screen_verified = false
+note = "Text/panic rendering capability is compiled in; on-screen output still needs a boot. No sheng/iPad address is used: 0xe3940000 is the chenfeng Mu Display_Reserved base."

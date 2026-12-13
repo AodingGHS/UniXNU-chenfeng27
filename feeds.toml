@@ -1,9 +1,10 @@
 # SoC and component sources fetched by `unixnu fetch`.
 #
-# The SM8635 shared support lives under its author's account, not the UniXNU
-# organisation: https://github.com/WaLymT/UniXNU-sm8635-common (checked 2026-12-13).
+# The SM8635 shared support is this workspace's own hardware description, taken from
+# the chenfeng stock FDT (see its README). WaLymT/UniXNU-sm8635-common remains the
+# reference for GPU/GMU work; this pin is the one CI builds.
 [[source]]
 kind = "soc"
 name = "sm8635"
-git = "https://github.com/WaLymT/UniXNU-sm8635-common.git"
-commit = "e5e55fc06ba1e4c03fef51c96b997b5a587053f8"
+git = "https://github.com/AodingGHS/UniXNU-sm8635-common.git"
+commit = "3242d244fa7947f60068a8c287f45c4a453e529c"

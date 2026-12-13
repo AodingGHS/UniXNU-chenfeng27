@@ -67,6 +67,8 @@ fat_files_verified = 4
 kernel_args = "-v debug=0x14e cpus=1"
 depends_on_ufs = false
 depends_on_userdata = false
-uefi_firmware_volume = "out/SILICIUM_UEFI.fd"
-uefi_firmware_sha256 = "80cd55461fb7a114730ca482f78444bfd41779d2e7d585ea3ece861de1b88c7c"
+uefi_boot_image = "out/Mu-chenfeng-firstboot.img"
+uefi_boot_image_sha256 = "8660508a1e5804a88040640767929e308a1cf760e68fc2ec329c379721caa250"
 uefi_components = ["UniXNURamDiskDxe", "UniXNU app", "UniXNUDxe", "DarwinBoot", "GraphicsOutput/GOP"]
+uefi_build = "clean (no diagnostic staging); shim base 0xA7100000 size 0x300000"
+uefi_boot_flow = "flash vendor_boot_<slot> then fastboot boot the UEFI image"

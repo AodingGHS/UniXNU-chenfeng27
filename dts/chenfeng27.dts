@@ -10,6 +10,17 @@
 / {
     model = "Xiaomi Civi 4 Pro";
     compatible = "xiaomi,chenfeng", "qcom,sm8635";
+
+    // Single contiguous DRAM range for the ADT handoff. Anchored by MR3: the EFI map shows one
+    // 9 GiB type-7 (conventional, RT=0) descriptor [0x8c0000000, 0xb00000000). This is the 8 GiB
+    // reservation-free sub-window that measure_mr3() proves (the first Android reservation inside
+    // the descriptor sits at 0xaeef00000, beyond the window). Verify against the final runtime
+    // allocation before shipping; do not treat the pre-menu snapshot as the loader's hand-off.
+    memory@8c0000000 {
+        device_type = "memory";
+        // 0x8c0000000 = 0x8 << 32 | 0xc0000000 (36-bit address must span two cells).
+        reg = <0x8 0xc0000000 0x0 0x20000000>;
+    };
 };
 
 // Bring-up CPU: a single core keeps the timer and the interrupt path simple.

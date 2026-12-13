@@ -1,0 +1,4 @@
+# Copy to local.toml (ignored) for machine-specific paths.
+# [kernel]
+# kernel_sdk = "/path/to/iPhoneOS.sdk"
+# kernel_tools = "/path/to/TOOLCHAIN/bin"

@@ -1,0 +1,2 @@
+# Device-specific XNU patches, applied after the arch and OS series.
+# Empty: this board needs no source change of its own yet.

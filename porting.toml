@@ -1,0 +1,15 @@
+# Verification record. Every area starts unimplemented; fill in evidence, never intent.
+schema_version = 2
+
+[board]
+name = "chenfeng27"
+soc = "SM8635"
+state = "not started"
+
+[kernel]
+state = "config only"
+evidence = ["device-repos/UniXNU-chenfeng27", "ios27/REPORT-20261213.md"]
+
+[storage]
+state = "not started"
+note = "UFS bring-up of the 17.7.11 baseline never completed; see STATUS.md 142 and BOOT-ROADMAP."

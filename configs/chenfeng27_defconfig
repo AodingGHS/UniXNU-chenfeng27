@@ -1,0 +1,13 @@
+# chenfeng (Xiaomi Civi 4 Pro, SM8635) on iOS 27.0.1 / arm64e.
+# CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build.
+CONFIG_XNU_BUILD_ARCHIVES=y
+CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+CONFIG_XNU_SOURCE_CORECRYPTO14=y
+CONFIG_XNU_SOURCE_PTHREAD=y
+CONFIG_XNU_ARM_DT_PLATFORM=y
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_NATIVE_ARCH_TIMER=y
+# No framebuffer, storage, GPU or network driver yet: the first goal is a kernel
+# that compiles and links for arm64e.
+# CONFIG_XNU_NATIVE_UFS is not set
+# CONFIG_XNU_NATIVE_ADRENO is not set

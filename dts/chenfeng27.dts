@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/dts-v1/;
+
+// TODO: include the SM8635 SoC description once the SoC feed exists.
+// /include/ "sm8635.dtsi"
+
+/ {
+    model = "Xiaomi Civi 4 Pro";
+    compatible = "xiaomi,chenfeng", "qcom,sm8635";
+
+    chosen {
+        // Kept empty; the loader supplies the boot arguments.
+    };
+};

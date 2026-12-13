@@ -1,0 +1,11 @@
+# SoC and component sources. Only the pins listed here are fetched by `unixnu fetch`.
+# The SM8635 common SoC repository does not exist upstream (checked 2026-12-13:
+# https://github.com/UniXNU/UniXNU-sm8635-common -> 404). `unixnu fetch` therefore
+# cannot resolve `soc = "SM8635"`; this repository is the place to add the pin once
+# the feed exists.
+#
+# [[source]]
+# kind = "soc"
+# name = "sm8635"
+# git = "https://github.com/UniXNU/UniXNU-sm8635-common.git"
+# commit = "<pin>"

@@ -8,8 +8,20 @@ state = "config only"
 evidence = ["device-repos/UniXNU-sm8635-common", "ios27/check_sm8635.py", "build-logs/sm8635/report.json", "build-logs/sm8635/memory.json"]
 
 [kernel]
-state = "config only"
-evidence = ["device-repos/UniXNU-chenfeng27", "ios27/REPORT-20261213.md", "ios27/check_iphone.py", "build-logs/sm8635/ios-27.0.1-24A446/report.json"]
+state = "kernel built and loader verified in CI"
+evidence = ["device-repos/UniXNU-chenfeng27", "ios27/check_iphone.py", "build-logs/sm8635/ios-27.0.1-24A446/report.json", "build-logs/sm8635/ios-27.0.1-24A446/loader-header.md", "build-logs/sm8635/ios-27.0.1-24A446/loader-layout.json"]
+
+[loader]
+state = "verified"
+run_id = "49167114658"
+fork_commit = "89ce9fe063edcebdc27676ca47d7c7a86fb9e0cc"
+device_commit = "6b289b787a9db31131425695aad19c7f2c6defc4"
+kernel_bytes = 93634560
+kernel_sha256 = "0839e9a06ec38f723cee6670bfcf0f68faff754284af3d75d8d9ac13b6010d95"
+entry = "0xfffffff00ad82488"
+span = "0x594c000"
+physical_base = "0x8c0004000"
+place_image = "PASS"
 
 [storage]
 state = "not started"

@@ -43,3 +43,17 @@ early_console = "osfmk/console/video_console.c + PE_create_console (already wire
 place_image = "PASS"
 on_screen_verified = false
 note = "Text/panic rendering capability is compiled in; on-screen output still needs a boot. No sheng/iPad address is used: 0xe3940000 is the chenfeng Mu Display_Reserved base."
+
+[firstboot]
+state = "packaging dry-run complete (no device operation)"
+adt_bytes = 10552
+kernel_bytes_placeholder = 93634560
+fat_payload_bytes = 94137344
+vendor_boot_content_end = 95101568
+vendor_boot_partition = 100663296
+capacity_margin = 5561728
+stock_dtb_preserved = true
+avb_footer_preserved = true
+kernel_args = "-v debug=0x14e cpus=1"
+depends_on_ufs = false
+depends_on_userdata = false

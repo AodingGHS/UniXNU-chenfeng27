@@ -1,2 +1,6 @@
-# Device-specific XNU patches, applied after the arch and OS series.
-# Empty: this board needs no source change of its own yet.
+# Device-specific XNU patches, applied after the arch, SoC and OS series.
+#
+# chenfeng-kernel-stack-shift.patch publishes unixnu_kernel_stack_shift, which XnuPrelink's
+# reviewed site for the 24A446 profile requires. Without it the prelink step rejects the build
+# and --allow-missing does not cover reviewed sites.
+chenfeng-kernel-stack-shift.patch

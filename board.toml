@@ -27,6 +27,11 @@ include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink"]
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "build-libpthread-kernel.py",
+  # Satisfies the reused ArmCpu driver's weak arm64_platform_sleep_hook reference; a
+  # real SM8635 port must replace it with its own platform sleep glue.
+  "build-platform-sleep-stub.py",
+  # The prelink step reads a symbol-bearing RELEASE kernel.
+  "fileset-reference-logged.py --tree .",
 ]
 "config_fragments" = ["arch:configs/common.config", "os:configs/ipados.config"]
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]

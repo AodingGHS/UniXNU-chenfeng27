@@ -1,23 +1,18 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Xiaomi Civi 4 Pro (chenfeng), Qualcomm SM8635 "cliffs".
 //
-// The shared resources come from the SoC repository's sm8635.dtsi; this file only
-// enables what this board wires up. Consulted sources for the board values:
-// the device's stock device tree and the Mu-chengfeng memory map (TODO: copy them
-// into dts/vendor/ and cite exact paths once the files are staged).
+// The shared resources (CPUs, GIC, timer, UFS, GPU, GMU, SMMU) come from the SoC
+// repository's sm8635.dtsi and stay disabled there. This file enables only what a
+// first bring-up needs: the boot CPU. Everything else waits for its driver work.
 /dts-v1/;
 /include/ "sm8635.dtsi"
 
 / {
     model = "Xiaomi Civi 4 Pro";
-    compatible = "xiaomi,chenfeng", "qcom,cliffs-mtp", "qcom,cliffs", "qcom,sm8635";
+    compatible = "xiaomi,chenfeng", "qcom,sm8635";
+};
 
-    chosen {
-        // The loader supplies the boot arguments.
-    };
-
-    memory@80000000 {
-        device_type = "memory";
-        reg = <0 0x80000000 0 0x100000000>;
-    };
+// Bring-up CPU: a single core keeps the timer and the interrupt path simple.
+&cpu0 {
+    status = "okay";
 };

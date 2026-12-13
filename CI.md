@@ -25,10 +25,16 @@
 | `xcode` | `26.6`（默认值，必须保持）|
 | 其它 | 留空 |
 
-## 期待的结果
+## 当前状态与期待的结果
 
-预计在 `unixnu fetch` 阶段停止：`feeds.toml needs a source with kind = "soc" and name = "sm8635"`。
-这是目标仓库应得的结果——SM8635 的平台源还不存在。
+SM8635 平台源已发布并 pin 在 [feeds.toml](feeds.toml)（`AodingGHS/UniXNU-sm8635-common`），
+board.toml 默认 OS profile 也已切到 `ios-27.0.1-24A446`。因此构建**不再停在 fetch**，
+而是：补丁应用 → arm64e 编译 → 链接 → prelink。
+
+当前（待 H1 修复）会停在 prelink 的回归策略检查：板级 `package/prelink-regression.json`
+仍绑定 iPadOS 摘要 `38e6d9fa…`，与 iPhone 摘要 `fa07057b…` 不符。用 `prelink-logged.py`
+导出的记录重新生成 iPhone 策略后即可通过。之后的下一个已知阻塞是 payload/ADT 阶段缺根级
+`/memory` 节点（见 `ios27/check_adt_memory.py`）。
 
 工作流只上传**脱敏文本日志**，所以在 "Run ./unixnu build kernel" 步骤里直接读错误；
 下载 artifact 也只能拿到 `*.log`。

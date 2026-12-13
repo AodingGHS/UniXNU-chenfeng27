@@ -16,6 +16,20 @@
     // reservation-free sub-window that measure_mr3() proves (the first Android reservation inside
     // the descriptor sits at 0xaeef00000, beyond the window). Verify against the final runtime
     // allocation before shipping; do not treat the pre-menu snapshot as the loader's hand-off.
+    // Early GOP framebuffer, set up by the Mu firmware (Display_Reserved 0xE3940000 + 0x02B00000)
+    // and handed to XNU through boot args Video[6]. Geometry 1236x2750, depth 32, stride 4944;
+    // the frame (4944*2750 = 13,596,000 bytes) fits inside the 43 MiB splash region. This is the
+    // chenfeng firmware address, not a copied sheng/iPad calibration.
+    framebuffer@e3940000 {
+        compatible = "simple-framebuffer";
+        reg = <0x0 0xe3940000 0x0 0xcf7560>;
+        width = <1236>;
+        height = <2750>;
+        stride = <4944>;
+        format = "a8r8g8b8";
+        status = "okay";
+    };
+
     memory@8c0000000 {
         device_type = "memory";
         // Address 0x8c0000000 = 0x8 << 32 | 0xc0000000; size 8 GiB = 0x200000000 = 0x2 << 32 | 0x0.
